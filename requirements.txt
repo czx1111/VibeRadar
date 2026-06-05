@@ -1,0 +1,15 @@
+# Vibe-HotSpot MVP 依赖
+# 安装命令: pip install -r requirements.txt
+
+httpx>=0.27.0          # 异步 HTTP 客户端（采集 + LLM + 推送 + 搜索统一用它）
+beautifulsoup4>=4.12.0 # 解析微博/搜索结果页 HTML
+lxml>=5.0.0            # bs4 的高性能解析后端
+python-dotenv>=1.0.0  # 读取 .env 配置
+
+# --- 搜索网站 (webapp.py) ---
+fastapi>=0.110.0       # Web 框架
+uvicorn[standard]>=0.29.0  # ASGI 服务器（公网部署用它起服务）
+
+# --- 可选: 通过 MCP 推送微信 (WECHAT_MCP_ENABLED=true 时需要) ---
+# 还需系统装有 uvx (来自 uv: https://github.com/astral-sh/uv)，用于拉起 MCP 服务
+mcp>=1.0.0
